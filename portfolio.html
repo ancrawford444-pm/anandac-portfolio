@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ananda V. Crawford — Project Coordination Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0E1A2B;
+    --navy-2: #142640;
+    --paper: #F6F2E9;
+    --paper-dim: #EDE7D8;
+    --gold: #C9A15A;
+    --slate: #6E93B4;
+    --ink: #1C2430;
+    --line: rgba(246,242,233,0.14);
+    --line-dark: rgba(28,36,48,0.14);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--navy);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  a{color:inherit;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- Blueprint grid backdrop ---------- */
+  .blueprint-bg{
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .corner-marks{position:relative;}
+  .corner-marks::before, .corner-marks::after,
+  .corner-marks .cm-tr, .corner-marks .cm-br{
+    content:"";
+    position:absolute;
+    width:22px; height:22px;
+    border:1.5px solid var(--gold);
+    opacity:0.65;
+  }
+  .corner-marks::before{ top:0; left:0; border-right:none; border-bottom:none;}
+  .corner-marks::after{ bottom:0; left:0; border-right:none; border-top:none;}
+  .corner-marks .cm-tr{ top:0; right:0; border-left:none; border-bottom:none;}
+  .corner-marks .cm-br{ bottom:0; right:0; border-left:none; border-top:none;}
+
+  /* ---------- Header / nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,26,43,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1040px; margin:0 auto;
+  }
+  .nav-mark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.08em; color:var(--paper);
+  }
+  .nav-mark span{color:var(--gold);}
+  nav ul{list-style:none; display:flex; gap:28px;}
+  nav a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--paper); opacity:0.75; text-decoration:none;
+    transition:opacity .2s ease;
+  }
+  nav a:hover{opacity:1; color:var(--gold);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:100px 32px 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{max-width:1040px; margin:0 auto; padding:56px 48px; position:relative;}
+  .hero-tag{margin-bottom:22px;}
+  .hero h1{
+    font-size:clamp(42px, 6.4vw, 76px);
+    line-height:1.02;
+    color:var(--paper);
+    max-width:820px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold);
+  }
+  .hero-sub{
+    margin-top:26px;
+    max-width:560px;
+    font-size:17px;
+    color:rgba(246,242,233,0.78);
+  }
+  .hero-meta{
+    margin-top:44px;
+    display:flex; flex-wrap:wrap; gap:36px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.06em;
+    color:rgba(246,242,233,0.6);
+  }
+  .hero-meta strong{display:block; color:var(--paper); font-size:13px; margin-bottom:4px; letter-spacing:0.02em;}
+  .hero-cta{
+    margin-top:46px;
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.06em;
+    color:var(--navy); background:var(--gold);
+    padding:14px 22px;
+    text-decoration:none;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .hero-cta:hover{ background:var(--paper); transform:translateY(-2px);}
+
+  /* ---------- Sections shared ---------- */
+  section{padding:86px 32px;}
+  .section-inner{max-width:1040px; margin:0 auto;}
+  .section-head{
+    display:flex; align-items:baseline; gap:18px;
+    margin-bottom:44px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:22px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:var(--gold);
+  }
+  .section-head h2{
+    font-size:clamp(30px, 4vw, 42px);
+    color:var(--paper);
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .about-grid p{
+    font-size:16px;
+    color:rgba(246,242,233,0.82);
+    margin-bottom:18px;
+    max-width:60ch;
+  }
+  .about-side{
+    border:1px solid var(--line);
+    padding:26px 24px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:rgba(246,242,233,0.75);
+  }
+  .about-side .row{
+    display:flex; justify-content:space-between; gap:12px;
+    padding:10px 0; border-bottom:1px solid var(--line);
+  }
+  .about-side .row:last-child{border-bottom:none;}
+  .about-side .row span:first-child{color:rgba(246,242,233,0.5);}
+  .about-side .row span:last-child{color:var(--paper); text-align:right;}
+
+  /* ---------- Education (paper panel) ---------- */
+  .paper-section{
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .paper-section .section-head{border-bottom:1px solid var(--line-dark);}
+  .paper-section .section-num{color:#8A6A2B;}
+  .paper-section .section-head h2{color:var(--ink);}
+
+  .edu-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:26px;}
+  .card{
+    background:#fff;
+    border:1px solid var(--line-dark);
+    padding:26px 26px 24px;
+  }
+  .card .eyebrow{color:#8A6A2B;}
+  .card h3{font-size:20px; margin:10px 0 6px; color:var(--ink);}
+  .card .meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:#5b5142; margin-bottom:12px;
+  }
+  .card p{font-size:14.5px; color:#40392c;}
+  .cert-row{
+    margin-top:26px;
+    display:flex; flex-wrap:wrap; gap:12px;
+  }
+  .cert-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    border:1px solid var(--line-dark);
+    padding:8px 14px;
+    color:#40392c;
+    background:#fff;
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:"";
+    position:absolute; left:0; top:6px; bottom:6px;
+    width:1px; background:var(--line);
+  }
+  .t-item{position:relative; padding-bottom:44px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";
+    position:absolute; left:-33px; top:5px;
+    width:9px; height:9px;
+    background:var(--gold);
+    transform:rotate(45deg);
+  }
+  .t-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--gold); letter-spacing:0.05em;
+    margin-bottom:6px;
+  }
+  .t-item h3{font-size:19px; color:var(--paper); margin-bottom:4px;}
+  .t-item .t-org{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; color:rgba(246,242,233,0.55);
+    margin-bottom:10px;
+  }
+  .t-item p{font-size:14.5px; color:rgba(246,242,233,0.75); max-width:64ch;}
+  .t-tag{
+    display:inline-block; margin-top:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--navy); background:var(--slate);
+    padding:4px 10px;
+  }
+
+  /* ---------- Industries ---------- */
+  .industry-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .industry-cell{
+    background:var(--navy-2);
+    padding:30px 22px;
+    min-height:230px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .industry-cell .idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--gold);
+  }
+  .industry-cell h3{font-size:19px; color:var(--paper); margin:14px 0 10px;}
+  .industry-cell p{font-size:13.5px; color:rgba(246,242,233,0.68);}
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:1px; background:var(--line-dark); border:1px solid var(--line-dark);
+  }
+  .skill-cell{
+    background:#fff; padding:22px;
+  }
+  .skill-cell .eyebrow{color:#8A6A2B; margin-bottom:8px;}
+  .skill-cell p{font-size:14px; color:#40392c;}
+
+  /* ---------- Contact / footer ---------- */
+  footer{
+    padding:90px 32px 60px;
+    position:relative;
+  }
+  .contact-inner{max-width:1040px; margin:0 auto; padding:56px 48px; position:relative;}
+  footer h2{
+    font-size:clamp(34px, 5vw, 56px);
+    color:var(--paper);
+    max-width:640px;
+    margin-bottom:34px;
+  }
+  .contact-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+    margin-top:40px;
+    border-top:1px solid var(--line);
+    padding-top:34px;
+  }
+  .contact-grid .eyebrow{margin-bottom:10px;}
+  .contact-grid a, .contact-grid div.val{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    color:var(--paper);
+    text-decoration:none;
+  }
+  .contact-grid a:hover{color:var(--gold);}
+  .titleblock{
+    margin-top:60px;
+    display:flex; justify-content:space-between; align-items:flex-end;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.05em;
+    color:rgba(246,242,233,0.4);
+    border-top:1px solid var(--line);
+    padding-top:18px;
+  }
+
+  @media (max-width: 760px){
+    .about-grid{grid-template-columns:1fr;}
+    .edu-grid{grid-template-columns:1fr;}
+    .industry-grid{grid-template-columns:1fr 1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    nav ul{display:none;}
+    .hero-inner, .contact-inner{padding:36px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="nav-mark">A.V.C<span>/</span>PORTFOLIO</div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero blueprint-bg">
+  <div class="hero-inner corner-marks">
+    <span class="cm-tr"></span><span class="cm-br"></span>
+    <div class="eyebrow hero-tag">Entry-Level Project Coordination</div>
+    <h1>Ananda V. Crawford — <em>building</em> the plan, not just following it.</h1>
+    <p class="hero-sub">A detail-driven coordinator moving into project management, with a foundation in process, compliance, and people — and an eye toward construction, healthcare, education, and fintech.</p>
+    <div class="hero-meta">
+      <div><strong>Based in</strong>Georgia</div>
+      <div><strong>Pursuing</strong>BS, Business Management</div>
+      <div><strong>Certified</strong>Google Project Management</div>
+      <div><strong>In progress</strong>PMP® pathway via CAPM</div>
+    </div>
+    <a class="hero-cta" href="#contact">Work with me ↳</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">01 / SHEET</span>
+      <h2>Who I am</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm early in my project management career, and I'm upfront about that — but "entry-level" doesn't mean "no experience." Four years coordinating accounts for a national financial services company taught me how to manage detail under pressure: verifying compliance, resolving disputes, and tracking cases through to resolution, all while keeping people calm along the way.</p>
+        <p>Since then, I've been building toward project management directly. I lead cross-functional volunteer teams as a Project Manager with 48in48, and I coordinate engagement and administrative processes for the American Red Cross. I'm finishing a BS in Business Management and hold a Google Project Management Certificate, with the CAPM as my next milestone on the way to a PMP.</p>
+        <p>Outside of work, I bake — I'm building a small cottage food bakery from the ground up, which has taught me firsthand what it takes to plan a launch: compliance, logistics, pricing, timelines. I also love to travel; new places keep me curious about how things get built and run differently from one city, one site, one system to the next. That curiosity is a big part of why construction and infrastructure-adjacent work appeals to me — I like seeing a plan become something real.</p>
+      </div>
+      <div class="about-side">
+        <div class="row"><span>Target roles</span><span>Project / Operations Coordinator</span></div>
+        <div class="row"><span>Long-term goal</span><span>Implementation PM, PMP</span></div>
+        <div class="row"><span>Industries</span><span>Construction, Healthcare, Education, Fintech</span></div>
+        <div class="row"><span>Experience style</span><span>Coordination + volunteer PM</span></div>
+        <div class="row"><span>Currently</span><span>WGU, BS Business Mgmt</span></div>
+        <div class="row"><span>Also building</span><span>A home-based bakery, GA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="paper-section">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">02 / SHEET</span>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="card">
+        <div class="eyebrow">In progress</div>
+        <h3>BS, Business Management</h3>
+        <div class="meta">Western Governors University</div>
+        <p>Currently enrolled, building a foundation in business operations and management to support a move into project and program coordination.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">Completed, 2026</div>
+        <h3>AAS, Organizational Management</h3>
+        <div class="meta">Rio Salado College · Phi Theta Kappa, AZ Chapter</div>
+        <p>Graduated with an associate's degree focused on organizational structure and management fundamentals.</p>
+      </div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-pill">Google Project Management Certificate — 2023</div>
+      <div class="cert-pill">CAPM (PMI) — in progress</div>
+      <div class="cert-pill">Phi Theta Kappa, AZ Chapter — member</div>
+      <div class="cert-pill">NSLS — member</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">03 / SHEET</span>
+      <h2>Experience & Volunteer Work</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">APR 2026 — PRESENT</div>
+        <h3>Volunteer Engagement & Administrative Coordinator</h3>
+        <div class="t-org">American Red Cross — Regional Development & Fundraising, Remote</div>
+        <p>Design oversight processes, maintain volunteer engagement records, coach volunteers on engagement protocols, and coordinate communication between volunteers, staff, and community stakeholders.</p>
+        <span class="t-tag">Volunteer</span>
+      </div>
+      <div class="t-item">
+        <div class="t-date">OCT 2025 — PRESENT</div>
+        <h3>Project Manager (Volunteer)</h3>
+        <div class="t-org">48in48, Remote</div>
+        <p>Lead cross-functional volunteer teams to plan and execute nonprofit web-development projects within tight 48-hour timelines, coordinating tasks, resources, and communication between volunteers and stakeholders to meet deadlines.</p>
+        <span class="t-tag">Volunteer · PM</span>
+      </div>
+      <div class="t-item">
+        <div class="t-date">JULY 2021 — JULY 2025</div>
+        <h3>Account Coordinator (Project)</h3>
+        <div class="t-org">PNC Financial Services Group, Remote</div>
+        <p>Managed personal credit card accounts by phone — payment processing, compliance verification, billing disputes, fraud identification, and financial hardship case tracking — coordinating across departments to resolve issues and maintain compliance standards.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">JUNE 2020 — MAY 2021</div>
+        <h3>Customer Service Representative</h3>
+        <div class="t-org">Williams-Sonoma, Remote</div>
+        <p>Provided customer support, order assistance, and issue resolution in a fast-paced remote environment.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">JULY 2017 — AUG 2020</div>
+        <h3>Team Member / Interim Trainer</h3>
+        <div class="t-org">Chick-fil-A, Thomson, GA</div>
+        <p>Delivered fast, accurate service in a high-volume environment and stepped into a training role to onboard and coach new team members.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="industries" class="blueprint-bg">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">04 / SHEET</span>
+      <h2>Where I want to build</h2>
+    </div>
+    <div class="industry-grid">
+      <div class="industry-cell">
+        <div class="idx">A</div>
+        <div>
+          <h3>Construction</h3>
+          <p>Drawn to the tangible side of project delivery — schedules, sequencing, and coordination that turn a plan into a finished site.</p>
+        </div>
+      </div>
+      <div class="industry-cell">
+        <div class="idx">B</div>
+        <div>
+          <h3>Healthcare</h3>
+          <p>Interested in the operational side of care — administrative coordination, compliance, and process improvement behind the scenes.</p>
+        </div>
+      </div>
+      <div class="industry-cell">
+        <div class="idx">C</div>
+        <div>
+          <h3>Education</h3>
+          <p>Motivated to support schools through administrative and coordination roles that keep people, records, and communication running smoothly.</p>
+        </div>
+      </div>
+      <div class="industry-cell">
+        <div class="idx">D</div>
+        <div>
+          <h3>Fintech</h3>
+          <p>Built on four years in financial services — comfortable with compliance, process, and the pace of a regulated environment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper-section">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">05 / SHEET</span>
+      <h2>Core skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cell"><div class="eyebrow">Coordination</div><p>Task tracking, scheduling, cross-team communication, stakeholder follow-up</p></div>
+      <div class="skill-cell"><div class="eyebrow">Compliance</div><p>Case documentation, verification processes, regulated-environment procedures</p></div>
+      <div class="skill-cell"><div class="eyebrow">Problem-solving</div><p>Dispute resolution, process troubleshooting, calm under pressure</p></div>
+      <div class="skill-cell"><div class="eyebrow">Communication</div><p>Volunteer coaching, stakeholder liaison, clear written and verbal follow-through</p></div>
+      <div class="skill-cell"><div class="eyebrow">Planning</div><p>Launch checklists, timeline building, budget-conscious logistics (bakery LLC)</p></div>
+      <div class="skill-cell"><div class="eyebrow">Adaptability</div><p>Comfortable learning new systems fast; energized by travel and new environments</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="blueprint-bg">
+  <div class="contact-inner corner-marks">
+    <span class="cm-tr"></span><span class="cm-br"></span>
+    <div class="eyebrow">06 / Sheet — Reach Out</div>
+    <h2>Let's build the plan together.</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Email</div>
+        <a href="mailto:ancrawford.444@gmail.com">ancrawford.444@gmail.com</a>
+      </div>
+      <div>
+        <div class="eyebrow">Phone</div>
+        <a href="tel:+17069628672">(706) 962-8672</a>
+      </div>
+      <div>
+        <div class="eyebrow">Location</div>
+        <div class="val">Georgia, USA</div>
+      </div>
+    </div>
+    <div class="titleblock">
+      <span>ANANDA V. CRAWFORD — PROJECT COORDINATION PORTFOLIO</span>
+      <span>SHEET 06 OF 06</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
